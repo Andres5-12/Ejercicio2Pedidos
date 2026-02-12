@@ -34,15 +34,46 @@ public class Pedido {
         this.cliente = nombre;
     }
 
+    public List<Productos> getProducto() {
+        return producto;
+    }
+
+    public void setProducto(List<Productos> producto) {
+        this.producto = producto;
+    }
+
     @Override
     public String toString() {
         return "Pedido{" +
                 "codigo='" + codigo + '\'' +
                 ", cliente='" + cliente + '\'' +
+                ", producto=" + producto +
                 '}';
     }
 
     public void crearPedido(Productos producto){
         this.producto.add(producto);
     }
+
+    public void mostrarDetallePedido() {
+
+        System.out.println("=================================");
+        System.out.println("Código Pedido: " + codigo);
+        System.out.println("Cliente: " + cliente);
+        System.out.println("Productos:");
+
+        double total = 0;
+
+        for (Productos p : producto) {
+            System.out.println(" - " + p.getNombre() +
+                    " | Código: " + p.getCodigo() +
+                    " | Precio: $" + p.getPrecio());
+
+            total += Double.parseDouble(p.getPrecio());
+        }
+
+        System.out.println("Total del pedido: $" + total);
+        System.out.println("=================================");
+    }
+
 }

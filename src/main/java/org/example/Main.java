@@ -13,33 +13,17 @@ public class Main {
 
 
         pedido1.crearPedido(p1);
-        pedido1.crearPedido(p4);
+        pedido1.crearPedido(p2);
+
+        pedido1.mostrarDetallePedido();
+        pedido2.mostrarDetallePedido();
 
         pedido2.crearPedido(p1);
         pedido2.crearPedido(p3);
         pedido2.crearPedido(p4);
 
-        for(Object pedido:)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        for(Object pedido:pedido1.getProducto()){
+            System.out.println(pedido);
+        }
     }
 }
